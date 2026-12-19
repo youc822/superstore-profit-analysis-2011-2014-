@@ -73,6 +73,15 @@ Discounting policy is the strongest differentiator of regional profitability:
 4. **Investigate Oceania's 2014 Pullback:** Audit 2014 order mix and discounting trends in Oceania to reverse the drop from $39.1K (2013) to $31.4K (2014).
 
 ---
+## Observations
+
+To test whether capping discounts would actually work in practice, I added a sensitivity model comparing four discount caps (15%, 20%, 25%, and 30%) against four volume retention rates (70%, 80%, 90%, and 100%). Here, retention rate simply means the share of high discount orders that customers are still willing to buy after we lower the maximum discount.
+
+![Total Profit of Different Discount Caps vs. Multiple Retention %](sensitivity_chart.png)
+
+Looking at the simulation results, a few practical takeaways stand out. First, capping discounts at 20% still raises both net profit and profit margin even if we lose some price sensitive customers. Under a realistic base case of a 20% cap and 80% retention (meaning 20% of those heavily discounted orders walk away), total profit grows from $1.47M to $2.46M. That is an extra $989K in profit, or a 67.3% jump, and it pushes the overall profit margin from 11.62% up to 18.79%. Total sales even increase slightly from $12.64M to $13.08M because we stop giving away so much revenue on deep markdowns. Across all 16 tested scenarios, every single line sits well above the purple historical profit line of $1.47M, with profit gains ranging from 45.9% to 88.4%.
+
+Second, the slope of each line shows why chasing volume with deep discounts does not pay off. At a 15% or 20% cap, the lines slope upward because keeping more customers brings in more profit. At a 25% cap, the line is almost completely flat, meaning those orders are basically just breaking even. At a 30% cap, the line actually slopes slightly downward. Because a 30% discount still leaves those orders unprofitable on average, keeping more of those buyers ends up reducing total profit by about $12K for every 10% increase in retention. Even if we lose 30% of high discount buyers under a 20% cap ($2.44M profit), the company still makes almost $300K more than it would by keeping 100% of them at a 30% cap ($2.14M profit).
 
 ## Tools & Repository Files
 - **Excel Techniques:** Structured Tables, Calculated Columns (`Profit_Margin`, `Discount_Tier`, `Base_Sale`, `Cost`), PivotTables, Interactive Slicers (`Region`, `Segment`), and a `SUMIFS` Discount Sensitivity Matrix.
